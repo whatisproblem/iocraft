@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iocraft"
+version = "0.1.0"
+description = "Extract, normalize, defang, and export indicators of compromise from text."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "whatisproblem" }
+]
+keywords = ["security", "ioc", "dfir", "threat-intelligence", "incident-response"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/whatisproblem/iocraft"
+Repository = "https://github.com/whatisproblem/iocraft"
+Issues = "https://github.com/whatisproblem/iocraft/issues"
+
+[project.scripts]
+iocraft = "iocraft.cli:main"

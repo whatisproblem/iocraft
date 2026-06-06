@@ -1,0 +1,9 @@
+Incident summary:
+
+User reported a phishing message from attacker@example.net.
+The link was hxxps://login-update[.]example/collect?session=abc123.
+Payload hash: d41d8cd98f00b204e9800998ecf8427e
+Observed callback: 93.184.216.34
+Internal workstation: 10.10.4.23
+Related domain: cdn.bad-example[.]org.
+SHA256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
