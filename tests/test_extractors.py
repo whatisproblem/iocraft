@@ -3,7 +3,8 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from iocraft.extractors import extract_from_paths, extract_from_text
+from iocraft.extractors import classify_ip, extract_from_paths, extract_from_text
+import ipaddress
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,19 @@ class ExtractorTests(unittest.TestCase):
         indicators = extract_from_text("evil.example evil[.]example")
         domains = [indicator for indicator in indicators if indicator.type == "domain"]
         self.assertEqual(len(domains), 1)
+
+    def test_ip_classification_prefers_specific_tags(self) -> None:
+        cases = {
+            "127.0.0.1": "loopback-ip",
+            "0.0.0.0": "unspecified-ip",
+            "224.0.0.1": "multicast-ip",
+            "240.0.0.1": "reserved-ip",
+            "10.0.0.1": "private-ip",
+            "8.8.8.8": "public-ip",
+        }
+        for value, expected_tag in cases.items():
+            with self.subTest(value=value):
+                self.assertIn(expected_tag, classify_ip(ipaddress.ip_address(value)))
 
 
 if __name__ == "__main__":

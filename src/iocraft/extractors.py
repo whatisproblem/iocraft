@@ -85,9 +85,7 @@ def dedupe(indicators: list[Indicator]) -> list[Indicator]:
 
 def classify_ip(address: ipaddress._BaseAddress) -> tuple[str, ...]:
     tags = ["network"]
-    if address.is_private:
-        tags.append("private-ip")
-    elif address.is_loopback:
+    if address.is_loopback:
         tags.append("loopback-ip")
     elif address.is_multicast:
         tags.append("multicast-ip")
@@ -95,6 +93,8 @@ def classify_ip(address: ipaddress._BaseAddress) -> tuple[str, ...]:
         tags.append("reserved-ip")
     elif address.is_unspecified:
         tags.append("unspecified-ip")
+    elif address.is_private:
+        tags.append("private-ip")
     else:
         tags.append("public-ip")
     return tuple(tags)
